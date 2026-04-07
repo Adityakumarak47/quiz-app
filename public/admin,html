@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>👨‍🏫 Add Quiz Question</h2>
+
+<input id="question" placeholder="Enter question"><br>
+<input id="opt1" placeholder="Option 1"><br>
+<input id="opt2" placeholder="Option 2"><br>
+<input id="opt3" placeholder="Option 3"><br>
+<input id="opt4" placeholder="Option 4"><br>
+<input id="answer" placeholder="Correct Answer"><br>
+
+<button onclick="addQuestion()">Add Question</button>
+
+<script>
+async function addQuestion() {
+    const q = {
+        question: document.getElementById("question").value,
+        options: [
+            opt1.value, opt2.value, opt3.value, opt4.value
+        ],
+        answer: document.getElementById("answer").value
+    };
+
+    await fetch("/add-question", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(q)
+    });
+
+    alert("Question Added!");
+}
+</script>
+
+</body>
+</html>

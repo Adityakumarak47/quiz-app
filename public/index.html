@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="center-box">
+    <h2>🎯 Quiz App</h2>
+    <p class="subtitle">Test your knowledge & earn XP 🚀</p>
+
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <button onclick="login()">Start Quiz</button>
+</div>
+
+<script>
+async function login() {
+    const name = document.getElementById("name").value;
+
+    if (!name) {
+        alert("Please enter your name");
+        return;
+    }
+
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ name })
+    });
+
+    const user = await res.json();
+    localStorage.setItem("user", JSON.stringify(user));
+
+    window.location.href = "quiz.html";
+}
+</script>
+
+</body>
+</html>
